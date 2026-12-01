@@ -4,6 +4,7 @@ const config: RawConfigurationOrFn = {
   workspaces: {
     ".": {
       entry: ["caido.config.ts", "eslint.config.mjs", "vitest.config.ts"],
+      ignoreDependencies: ["tailwindcss"],
     },
     "packages/shared": {
       entry: ["src/index.ts"],
@@ -17,7 +18,7 @@ const config: RawConfigurationOrFn = {
     "packages/frontend": {
       entry: ["src/index.ts", "src/plugins/sdk.ts"],
       project: ["src/**/*.{ts,tsx,vue}"],
-      ignoreDependencies: ["shared"],
+      ignoreDependencies: ["shared", "@caido/tokens"],
     },
   },
 };

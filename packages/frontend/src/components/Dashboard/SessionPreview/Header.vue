@@ -7,7 +7,7 @@ import { useSDK } from "@/plugins/sdk";
 import { useSessionsService } from "@/services/sessions";
 import { getStatusDotColor, getStatusTextColor } from "@/utils/statusColors";
 
-const props = defineProps<{
+const { session } = defineProps<{
   session: Session;
 }>();
 
@@ -16,11 +16,11 @@ const sessionsService = useSessionsService();
 const isPolling = ref(false);
 
 const isActive = computed(
-  () => props.session.status === "active" || props.session.status === "polling",
+  () => session.status === "active" || session.status === "polling",
 );
 
 const onCopyUrl = () => {
-  navigator.clipboard.writeText(props.session.url);
+  navigator.clipboard.writeText(session.url);
   sdk.window.showToast("URL copied to clipboard", { variant: "success" });
 };
 
@@ -32,16 +32,16 @@ const onPoll = async () => {
     return;
   }
   isPolling.value = true;
-  await sessionsService.pollSession(props.session.id);
+  await sessionsService.pollSession(session.id);
   isPolling.value = false;
 };
 
 const onStop = () => {
-  sessionsService.stopSession(props.session.id);
+  sessionsService.stopSession(session.id);
 };
 
 const onDelete = () => {
-  sessionsService.deleteSession(props.session.id);
+  sessionsService.deleteSession(session.id);
 };
 </script>
 
@@ -55,20 +55,22 @@ const onDelete = () => {
             getStatusDotColor(session.status),
           ]"
         />
-        <span class="text-sm font-medium truncate">{{ session.title }}</span>
+        <span class="text-caption font-medium truncate">{{
+          session.title
+        }}</span>
       </div>
 
       <div
-        class="flex items-center gap-1.5 px-2 py-0.5 bg-surface-800 rounded text-xs text-surface-300 font-mono truncate cursor-pointer hover:bg-surface-700"
+        class="flex items-center gap-1.5 px-2 py-0.5 bg-surface-raised rounded text-caption text-fg-subtle font-mono truncate cursor-pointer hover:bg-surface-hover"
         @click="onCopyUrl"
       >
-        <i class="fas fa-link text-surface-500" />
+        <i class="fas fa-link text-fg-muted" />
         <span class="truncate">{{ session.url }}</span>
       </div>
 
       <span
         :class="[
-          'text-xs uppercase tracking-wide shrink-0 font-medium',
+          'text-caption uppercase shrink-0 font-medium',
           getStatusTextColor(session.status),
         ]"
       >
@@ -77,7 +79,7 @@ const onDelete = () => {
 
       <span
         v-if="session.interactionCount > 0"
-        class="text-xs text-surface-400 shrink-0"
+        class="text-caption text-fg-muted shrink-0"
       >
         {{ session.interactionCount }} interaction{{
           session.interactionCount !== 1 ? "s" : ""
@@ -89,7 +91,7 @@ const onDelete = () => {
       <Button
         v-if="isActive"
         icon="fas fa-sync"
-        severity="secondary"
+        severity="contrast"
         text
         size="small"
         :loading="isPolling"
@@ -105,7 +107,7 @@ const onDelete = () => {
       />
       <Button
         icon="fas fa-copy"
-        severity="secondary"
+        severity="contrast"
         text
         size="small"
         @click="onCopyUrl"

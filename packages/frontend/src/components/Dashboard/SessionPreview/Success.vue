@@ -10,14 +10,14 @@ import { InteractionTable } from "../InteractionTable";
 
 import Header from "./Header.vue";
 
-const props = defineProps<{
+const { session } = defineProps<{
   session: Session;
 }>();
 
 const selectedInteraction = ref<Interaction | undefined>(undefined);
 
 watch(
-  () => props.session.id,
+  () => session.id,
   () => {
     selectedInteraction.value = undefined;
   },
@@ -30,11 +30,8 @@ const onInteractionSelect = (interaction: Interaction) => {
 
 <template>
   <Card
-    class="h-full"
+    class="h-full flex flex-col"
     :pt="{
-      root: {
-        style: 'display: flex; flex-direction: column; height: 100%;',
-      },
       body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
       content: { class: 'flex-1 flex flex-col min-h-0' },
     }"
@@ -48,14 +45,14 @@ const onInteractionSelect = (interaction: Interaction) => {
             <SplitterPanel
               :size="50"
               :min-size="20"
-              class="overflow-hidden bg-surface-800"
+              class="overflow-hidden bg-surface-raised"
             >
               <InteractionTable class="h-full" @select="onInteractionSelect" />
             </SplitterPanel>
             <SplitterPanel
               :size="50"
               :min-size="20"
-              class="overflow-hidden bg-surface-900"
+              class="overflow-hidden bg-surface-page"
             >
               <InteractionDetail :interaction="selectedInteraction" />
             </SplitterPanel>

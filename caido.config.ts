@@ -1,12 +1,8 @@
 import path from "path";
 
-import tailwindCaido from "@caido/tailwindcss";
 import { defineConfig } from "@caido-community/dev";
+import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
-import prefixwrap from "postcss-prefixwrap";
-import tailwindcss from "tailwindcss";
-// @ts-expect-error no declared types at this time
-import tailwindPrimeui from "tailwindcss-primeui";
 
 const id = "quickssrf";
 
@@ -35,7 +31,7 @@ export default defineConfig({
         id: "quickssrf-backend",
       },
       vite: {
-        plugins: [vue()],
+        plugins: [vue(), tailwindcss()],
         build: {
           rollupOptions: {
             external: [
@@ -57,24 +53,6 @@ export default defineConfig({
         resolve: {
           alias: {
             "@": path.resolve(__dirname, "packages/frontend/src"),
-          },
-        },
-        css: {
-          postcss: {
-            plugins: [
-              prefixwrap(`#plugin--${id}`),
-              tailwindcss({
-                corePlugins: {
-                  preflight: false,
-                },
-                content: [
-                  "./packages/frontend/src/**/*.{vue,ts}",
-                  "./node_modules/@caido/primevue/dist/primevue.mjs",
-                ],
-                darkMode: ["selector", '[data-mode="dark"]'],
-                plugins: [tailwindPrimeui, tailwindCaido],
-              }),
-            ],
           },
         },
       },

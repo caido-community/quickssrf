@@ -14,8 +14,8 @@ import Card from "primevue/card";
       <div
         class="flex-1 flex items-center justify-center flex-col gap-3 p-8 text-center"
       >
-        <i class="fas fa-crosshairs text-surface-500 text-4xl" />
-        <p class="text-surface-400 text-sm">
+        <i class="fas fa-crosshairs text-fg-muted icon-message" />
+        <p class="text-fg-muted text-caption">
           Create a session to start capturing interactions.
         </p>
       </div>

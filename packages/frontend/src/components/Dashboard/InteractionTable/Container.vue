@@ -47,7 +47,7 @@ const onRowSelect = (event: { data: Interaction }) => {
 <template>
   <div class="flex flex-col h-full">
     <div
-      class="flex items-center gap-2 px-3 py-1.5 border-b border-surface-700"
+      class="flex items-center gap-2 px-3 py-1.5 border-b border-line-subtle"
     >
       <IconField class="flex-1 min-w-0">
         <InputIcon class="fas fa-magnifying-glass" />
@@ -75,31 +75,31 @@ const onRowSelect = (event: { data: Interaction }) => {
         data-key="id"
         @row-select="onRowSelect"
       >
-        <Column field="index" style="width: 3.5rem">
+        <Column field="index" class="w-12.25">
           <template #header>
             <span
               class="cursor-pointer flex items-center gap-1"
               @click.stop="toggleSort('index')"
             >
               #
-              <i :class="getSortIcon('index')" class="text-xs" />
+              <i :class="getSortIcon('index')" class="text-caption" />
             </span>
           </template>
         </Column>
-        <Column field="protocol" style="width: 7rem">
+        <Column field="protocol" class="w-24.5">
           <template #header>
             <span
               class="cursor-pointer flex items-center gap-1"
               @click.stop="toggleSort('protocol')"
             >
               Protocol
-              <i :class="getSortIcon('protocol')" class="text-xs" />
+              <i :class="getSortIcon('protocol')" class="text-caption" />
             </span>
           </template>
           <template #body="{ data }">
             <span
               :class="[
-                'font-mono text-xs uppercase font-semibold',
+                'font-mono text-caption uppercase font-bold',
                 getProtocolClass(data.protocol),
               ]"
             >
@@ -114,28 +114,28 @@ const onRowSelect = (event: { data: Interaction }) => {
               @click.stop="toggleSort('remoteAddress')"
             >
               Source
-              <i :class="getSortIcon('remoteAddress')" class="text-xs" />
+              <i :class="getSortIcon('remoteAddress')" class="text-caption" />
             </span>
           </template>
         </Column>
-        <Column field="timestamp" style="width: 7rem">
+        <Column field="timestamp" class="w-24.5">
           <template #header>
             <span
               class="cursor-pointer flex items-center gap-1"
               @click.stop="toggleSort('timestamp')"
             >
               Time
-              <i :class="getSortIcon('timestamp')" class="text-xs" />
+              <i :class="getSortIcon('timestamp')" class="text-caption" />
             </span>
           </template>
           <template #body="{ data }">
-            <span class="text-xs text-surface-400">
+            <span class="text-caption text-fg-muted">
               {{ formatTimestamp(data.timestamp) }}
             </span>
           </template>
         </Column>
         <template #empty>
-          <div class="text-center text-surface-500 py-8">
+          <div class="text-center text-fg-muted py-8">
             No interactions yet. Waiting for callbacks...
           </div>
         </template>

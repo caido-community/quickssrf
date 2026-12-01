@@ -54,8 +54,8 @@ const onCustom = () => {
       <template #content>
         <div class="flex justify-between items-center px-4 py-3">
           <div>
-            <h3 class="text-lg font-semibold">Providers</h3>
-            <p class="text-sm text-surface-400">
+            <h3 class="text-heading font-bold">Providers</h3>
+            <p class="text-caption text-fg-muted">
               Manage OAST backends that generate payload URLs and capture
               interactions
             </p>
@@ -81,11 +81,8 @@ const onCustom = () => {
     </Card>
 
     <Card
-      class="flex-1 min-h-0"
+      class="flex-1 min-h-0 flex flex-col h-full"
       :pt="{
-        root: {
-          style: 'display: flex; flex-direction: column; height: 100%;',
-        },
         body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
         content: { class: 'flex-1 flex flex-col overflow-hidden min-h-0' },
       }"

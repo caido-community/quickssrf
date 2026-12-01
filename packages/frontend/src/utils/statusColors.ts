@@ -2,15 +2,15 @@ export function getStatusTextColor(status: string): string {
   switch (status) {
     case "active":
     case "polling":
-      return "text-green-400";
+      return "text-fg-success";
     case "stopped":
-      return "text-red-400";
+      return "text-fg-danger";
     case "expired":
-      return "text-orange-400";
+      return "text-fg-warn";
     case "error":
-      return "text-red-500";
+      return "text-fg-danger";
     default:
-      return "text-surface-400";
+      return "text-fg-muted";
   }
 }
 
@@ -18,37 +18,37 @@ export function getStatusDotColor(status: string): string {
   switch (status) {
     case "active":
     case "polling":
-      return "bg-green-500";
+      return "bg-fill-success";
     case "stopped":
-      return "bg-red-400";
+      return "bg-fill-danger";
     case "expired":
-      return "bg-orange-500";
+      return "bg-fill-warn";
     case "error":
-      return "bg-red-500";
+      return "bg-fill-danger-strong";
     default:
-      return "bg-surface-400";
+      return "bg-fill-neutral";
   }
 }
 
 export function getProtocolClass(protocol: string): string {
   switch (protocol) {
     case "dns":
-      return "text-orange-400";
+      return "text-category-amber-fg";
     case "http":
     case "https":
-      return "text-green-400";
+      return "text-category-fern-fg";
     case "smtp":
     case "smtps":
-      return "text-blue-400";
+      return "text-category-azure-fg";
     case "ftp":
     case "ftps":
-      return "text-yellow-400";
+      return "text-category-lime-fg";
     case "ldap":
-      return "text-purple-400";
+      return "text-category-violet-fg";
     case "smb":
-      return "text-red-400";
+      return "text-category-rust-fg";
     default:
-      return "text-surface-400";
+      return "text-fg-muted";
   }
 }
 
