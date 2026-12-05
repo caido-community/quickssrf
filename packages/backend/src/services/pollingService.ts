@@ -3,7 +3,7 @@ import { configStore } from "../stores";
 
 import { getActiveSessionIds, pollSession } from "./sessionService";
 
-let pollingTimer: ReturnType<typeof setInterval> | undefined;
+let pollingTimer: Timeout | undefined;
 
 export function startPolling(): void {
   if (pollingTimer !== undefined) return;

@@ -79,8 +79,8 @@ const correlationIdNonceLength = computed({
       <div class="flex flex-col gap-5">
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Default Provider</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Default Provider</label>
+            <p class="text-caption text-fg-muted">
               Provider used when creating new sessions
             </p>
           </div>
@@ -99,8 +99,8 @@ const correlationIdNonceLength = computed({
 
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Polling Interval</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Polling Interval</label>
+            <p class="text-caption text-fg-muted">
               How often to check for new interactions (ms)
             </p>
           </div>
@@ -118,8 +118,8 @@ const correlationIdNonceLength = computed({
 
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Auto-Polling</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Auto-Polling</label>
+            <p class="text-caption text-fg-muted">
               Automatically poll all active sessions
             </p>
           </div>
@@ -130,8 +130,8 @@ const correlationIdNonceLength = computed({
 
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Notifications</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Notifications</label>
+            <p class="text-caption text-fg-muted">
               Notify when new interactions are received
             </p>
           </div>
@@ -142,8 +142,10 @@ const correlationIdNonceLength = computed({
 
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Correlation ID Length</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium"
+              >Correlation ID Length</label
+            >
+            <p class="text-caption text-fg-muted">
               Length of the correlation identifier (1–63)
             </p>
           </div>
@@ -159,8 +161,8 @@ const correlationIdNonceLength = computed({
 
         <div class="flex items-center gap-4">
           <div class="flex-1 min-w-0">
-            <label class="text-sm font-medium">Nonce Length</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Nonce Length</label>
+            <p class="text-caption text-fg-muted">
               Length of random nonce in generated URLs (1–63)
             </p>
           </div>

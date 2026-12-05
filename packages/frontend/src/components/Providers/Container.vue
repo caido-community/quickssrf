@@ -96,7 +96,12 @@ defineExpose({ openCustomDialog });
 
 <template>
   <div class="flex flex-col">
-    <DataTable :value="providersStore.providers" striped-rows size="small">
+    <DataTable
+      :value="providersStore.providers"
+      striped-rows
+      size="small"
+      class="[&_th]:border-t-0!"
+    >
       <Column field="name" header="Name">
         <template #body="{ data }">
           <div class="flex items-center gap-2">
@@ -107,14 +112,14 @@ defineExpose({ openCustomDialog });
                 showDelay: 300,
                 escape: false,
               }"
-              class="fas fa-circle-info text-surface-500 text-xs cursor-help"
+              class="fas fa-circle-info text-fg-muted text-caption cursor-help"
             />
           </div>
         </template>
       </Column>
       <Column field="kind" header="Type" />
       <Column field="url" header="URL" />
-      <Column header="Enabled" style="width: 6rem">
+      <Column header="Enabled" class="w-21">
         <template #body="{ data }">
           <ToggleSwitch
             :model-value="data.enabled"
@@ -123,19 +128,19 @@ defineExpose({ openCustomDialog });
           />
         </template>
       </Column>
-      <Column header="" style="width: 3rem">
+      <Column header="" class="w-10.5">
         <template #body="{ data }">
           <Button
             v-if="isCustomProvider(data)"
             icon="fas fa-pencil"
-            severity="secondary"
+            severity="contrast"
             text
             size="small"
             @click="onEdit(data)"
           />
         </template>
       </Column>
-      <Column header="" style="width: 3rem">
+      <Column header="" class="w-10.5">
         <template #body="{ data }">
           <Button
             icon="fas fa-trash"

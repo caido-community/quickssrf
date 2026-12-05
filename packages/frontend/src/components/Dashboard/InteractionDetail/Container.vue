@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 import { useSDK } from "@/plugins/sdk";
 
-const props = defineProps<{
+const { interaction } = defineProps<{
   interaction: Interaction | undefined;
 }>();
 
@@ -45,10 +45,10 @@ onMounted(() => {
     responseEditorView = editor.getEditorView();
   }
 
-  updateEditors(props.interaction);
+  updateEditors(interaction);
 });
 
-watch(() => props.interaction, updateEditors);
+watch(() => interaction, updateEditors);
 
 onBeforeUnmount(() => {
   requestEditorView?.destroy();
@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex h-full min-h-0">
-    <div ref="requestEl" class="flex-1 min-w-0 border-r border-surface-700" />
+    <div ref="requestEl" class="flex-1 min-w-0 border-r border-line-subtle" />
     <div ref="responseEl" class="flex-1 min-w-0" />
   </div>
 </template>

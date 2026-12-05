@@ -4,6 +4,7 @@ import { computed, ref } from "vue";
 import { useConfigStore } from "@/stores/config";
 import type { FrontendSDK } from "@/types";
 
+// eslint-disable-next-line @typescript-eslint/no-restricted-types -- the SDK does not export its sidebar item type, so it is derived from registerItem
 type SidebarItem = ReturnType<FrontendSDK["sidebar"]["registerItem"]>;
 
 function createBeepPlayer(): () => void {

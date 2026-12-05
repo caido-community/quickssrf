@@ -9,7 +9,7 @@ import { getStatusDotColor } from "@/utils/statusColors";
 
 const isEditable = defineModel<boolean>("isEditable", { default: false });
 
-const props = defineProps<{
+const { isSelected, label, status, badge } = defineProps<{
   isSelected: boolean;
   label: string;
   status: string;
@@ -52,7 +52,7 @@ const onRightClick = (event: MouseEvent) => {
 };
 
 whenever(isEditable, async () => {
-  newValue.value = props.label;
+  newValue.value = label;
   await nextTick();
 
   const input = inputRef.value;
@@ -63,7 +63,7 @@ whenever(isEditable, async () => {
 });
 
 const onSubmit = useDebounceFn(() => {
-  if (newValue.value !== props.label) {
+  if (newValue.value !== label) {
     emit("rename", newValue.value);
   }
   isEditable.value = false;
@@ -74,8 +74,8 @@ const onSubmit = useDebounceFn(() => {
   <div @dblclick="onDoubleClick" @contextmenu.prevent="onRightClick">
     <Button
       :class="[
-        isSelected ? '!border-secondary-400' : '!border-surface-700',
-        '!bg-surface-900 border-[1px] rounded-md !ring-0',
+        isSelected ? '!border-line-selected' : '!border-line-subtle',
+        '!bg-surface-page border rounded !ring-0',
       ]"
       severity="contrast"
       size="small"
@@ -98,19 +98,21 @@ const onSubmit = useDebounceFn(() => {
               v-model="newValue"
               autocomplete="off"
               name="label"
-              class="absolute top-0 left-0 w-full h-full px-1 text-sm focus:outline outline-1 outline-secondary-400 rounded-sm bg-surface-900 overflow-hidden text-ellipsis"
+              class="absolute top-0 left-0 w-full h-full px-1 text-caption focus:outline outline-1 outline-line-focus rounded bg-surface-page overflow-hidden text-ellipsis"
               @focusout.prevent="onSubmit"
               @keydown.enter.prevent="onSubmit"
             />
           </div>
         </template>
-        <span v-else class="px-1 whitespace-nowrap text-sm">{{ label }}</span>
+        <span v-else class="px-1 whitespace-nowrap text-caption">{{
+          label
+        }}</span>
 
         <Badge
-          v-if="props.badge > 0"
-          :value="props.badge"
+          v-if="badge > 0"
+          :value="badge"
           severity="danger"
-          class="!min-w-5 !h-5 !text-xs !flex !items-center !justify-center !leading-none"
+          class="!min-w-5 !h-5 !text-caption !flex !items-center !justify-center !leading-none"
         />
       </div>
     </Button>
